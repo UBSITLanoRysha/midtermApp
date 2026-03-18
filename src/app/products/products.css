@@ -1,125 +1,186 @@
-/* Table Styles */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
 h2 {
-  font-family: 'Segoe UI', sans-serif;
-  color: #333;
-  margin-bottom: 16px;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #222;
 }
 
 table {
-  width: 60%;
+  width: 100%;
   border-collapse: collapse;
-  font-family: 'Segoe UI', sans-serif;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  border-radius: 8px;
+  background: #fff;
+  border-radius: 10px;
   overflow: hidden;
-  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
 }
 
-thead {
-  background-color: #eb6864;
+thead tr {
+  background-color: #e05555;
   color: white;
 }
 
-thead th {
-  padding: 12px 16px;
+th {
+  padding: 14px 20px;
   text-align: left;
   font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-tbody tr {
-  border-bottom: 1px solid #f0f0f0;
-  transition: background-color 0.2s;
-}
-
-tbody tr:hover {
-  background-color: #fff5f5;
-}
-
-tbody td {
-  padding: 12px 16px;
-  color: #444;
-}
-
-/* Status Badge */
-td:nth-child(3) {
-  font-weight: 500;
-}
-
-/* View Button */
-button {
-  background-color: #eb6864;
-  color: white;
-  border: none;
-  padding: 6px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: background-color 0.2s, transform 0.1s;
-}
-
-button:hover {
-  background-color: #d45550;
-  transform: scale(1.05);
-}
-
-/* Modal Overlay */
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-/* Modal Box */
-.modal-content {
-  background: white;
-  padding: 32px;
-  border-radius: 12px;
-  width: 420px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  font-family: 'Segoe UI', sans-serif;
-  position: relative;
-}
-
-.modal-content h3 {
-  color: #eb6864;
-  margin-bottom: 16px;
-  font-size: 20px;
-  border-bottom: 2px solid #f0f0f0;
-  padding-bottom: 10px;
-}
-
-.modal-content p {
-  margin: 8px 0;
-  color: #555;
   font-size: 15px;
 }
 
-.modal-content p strong {
+td {
+  padding: 12px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 15px;
   color: #333;
-  margin-right: 6px;
 }
 
-/* Close Button */
-.modal-content button {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background-color: #f0f0f0;
-  color: #555;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+tr:last-child td {
+  border-bottom: none;
 }
 
-.modal-content button:hover {
-  background-color: #eb6864;
+tr:hover td {
+  background-color: #fafafa;
+}
+
+td button {
+  background-color: #e05555;
   color: white;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+td button:hover {
+  background-color: #c04040;
+}
+
+.details-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  margin-top: 1rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.back-btn {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.back-btn:hover {
+  background: #f5f5f5;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #333;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #e05555;
+}
+
+.form-group input[readonly] {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+.save-btn {
+  background-color: #e05555;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background-color: #c04040;
+}
+
+.cancel-btn {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cancel-btn:hover {
+  background: #f5f5f5;
 }

@@ -8,18 +8,22 @@ import { AttributeBinding } from './databinding/attribute-binding/attribute-bind
 import { ClassBinding } from './databinding/class-binding/class-binding';
 import { StyleBinding } from './databinding/style-binding/style-binding';
 import { ProductsListComponent } from './productList/productList';
-import { ProductDetails } from './productDetails/productDetails';
+import { Products } from './products/products';
+import { SuppliersListComponent } from './components/suppliers-list/suppliers-list';
+import { SupplierDetailsComponent } from './components/supplier-details/supplier-details';
 
 export const routes: Routes = [
-    { path: 'home', component: Home },
-    { path: 'interpolation', component: Interpolation },
-    { path: 'property-binding', component: PropertyBinding },
-    { path: 'event-binding', component: EventBinding },
-    { path: 'two-way', component: TwoWayBinding },
-    { path: 'attribute', component: AttributeBinding },
-    { path: 'class', component: ClassBinding },
-    { path: 'style', component: StyleBinding },
-    { path: 'plist', component: ProductsListComponent },
-    { path: 'plist/:id/details', component: ProductDetails },
-    { path: '', redirectTo: 'home', pathMatch: 'full' }
+  { path: 'home', component: Home },
+  { path: 'interpolation', component: Interpolation },
+  { path: 'property-binding', component: PropertyBinding },
+  { path: 'event-binding', component: EventBinding },
+  { path: 'two-way', component: TwoWayBinding },
+  { path: 'attribute', component: AttributeBinding },
+  { path: 'class', component: ClassBinding },
+  { path: 'style', component: StyleBinding },
+  { path: 'plist', component: ProductsListComponent },
+  { path: 'products', component: Products },
+  { path: 'suppliers', component: SuppliersListComponent },
+  { path: 'suppliers/:id', component: SupplierDetailsComponent },
+  { path: '', redirectTo: 'home', pathMatch: 'full' }
 ];

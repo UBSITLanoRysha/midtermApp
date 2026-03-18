@@ -1,48 +1,68 @@
-<h2>Products List</h2>
+<div class="container">
+  <h2>Products List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.status }}</td>
+        <td>
+          <button (click)="viewProductDetails(product.id)">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Status</th>
-      <th>Action</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr *ngFor="let product of products">
-      <td>{{ product.id }}</td>
-      <td>{{ product.name }}</td>
-      <td>{{ product.status }}</td>
-      <td>
-        <button (click)="viewProductDetails(product)">View</button>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<div class="modal" *ngIf="showModal" (click)="closeModal()">
-  <div class="modal-content" (click)="$event.stopPropagation()">
-
-    <button (click)="closeModal()">Close</button>
-
-    <h3>Product Details</h3>
-
-    <div *ngIf="selectedProduct">
-      <p><strong>ID:</strong> {{ selectedProduct.id }}</p>
-      <p><strong>Name:</strong> {{ selectedProduct.name }}</p>
-      <p><strong>Category:</strong> {{ selectedProduct.category }}</p>
-      <p><strong>Price:</strong> ₱{{ selectedProduct.price | number }}</p>
-      <p><strong>Stock:</strong> {{ selectedProduct.stock }}</p>
-      <p><strong>Status:</strong> {{ selectedProduct.status }}</p>
-      <p><strong>Description:</strong> {{ selectedProduct.description }}</p>
+  <div class="details-card" *ngIf="selectedProduct">
+    <div class="card-header">
+      <h2>Product Details</h2>
+      <button class="back-btn" (click)="goBack()">← Back</button>
     </div>
-
+    <div class="form-grid">
+      <div class="form-group">
+        <label>PRODUCT ID</label>
+        <input type="text" [(ngModel)]="selectedProduct.id" name="id" readonly />
+      </div>
+      <div class="form-group">
+        <label>NAME</label>
+        <input type="text" [(ngModel)]="selectedProduct.name" name="name" />
+      </div>
+      <div class="form-group">
+        <label>CATEGORY</label>
+        <input type="text" [(ngModel)]="selectedProduct.category" name="category" />
+      </div>
+      <div class="form-group">
+        <label>PRICE (₱)</label>
+        <input type="number" [(ngModel)]="selectedProduct.price" name="price" />
+      </div>
+      <div class="form-group">
+        <label>STOCK</label>
+        <input type="number" [(ngModel)]="selectedProduct.stock" name="stock" />
+      </div>
+      <div class="form-group">
+        <label>STATUS</label>
+        <select [(ngModel)]="selectedProduct.status" name="status">
+          <option>Available</option>
+          <option>Limited</option>
+          <option>Out of Stock</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label>DESCRIPTION</label>
+        <textarea [(ngModel)]="selectedProduct.description" name="description" rows="4"></textarea>
+      </div>
+    </div>
+    <div class="button-row">
+      <button class="save-btn" (click)="saveChanges()">Save Changes</button>
+      <button class="cancel-btn" (click)="goBack()">Cancel</button>
+    </div>
   </div>
-</div>
-
-<hr/>
-<div class="container mt-4">
-  <router-outlet></router-outlet>
 </div>
