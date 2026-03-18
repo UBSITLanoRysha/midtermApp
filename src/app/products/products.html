@@ -1,21 +1,31 @@
 <div class="container">
   <h2>Products List</h2>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      placeholder="Search products..." />
+  </div>
+
   <table>
     <thead>
       <tr>
         <th>ID</th>
         <th>Name</th>
         <th>Status</th>
-        <th>Action</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let product of products">
+      <tr *ngFor="let product of filteredProducts">
         <td>{{ product.id }}</td>
         <td>{{ product.name }}</td>
         <td>{{ product.status }}</td>
-        <td>
-          <button (click)="viewProductDetails(product.id)">View</button>
+        <td class="action-buttons">
+          <button class="view-btn" (click)="viewProductDetails(product.id)">View</button>
+          <button class="delete-btn" (click)="deleteProduct(product.id)">Delete</button>
         </td>
       </tr>
     </tbody>
